@@ -26,7 +26,7 @@ export function ProjectStage({ projects }: { projects: Project[] }) {
     <div>
       <div className="mb-8 flex justify-end"><button type="button" onClick={() => setEnglish(!english)} aria-label="切换项目介绍语言 / Switch project description language" className="border-b border-line pb-1 font-mono text-[10px] tracking-widest hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">{english ? "EN / 中文" : "中文 / EN"}</button></div>
       <div className="grid gap-10 border-t border-line pt-6 md:grid-cols-12 md:gap-16">
-        <ol className="flex gap-2 overflow-x-auto pb-2 md:col-span-5 md:block md:overflow-visible md:pb-0">
+        <ol className="flex min-w-0 gap-2 overflow-x-auto pb-2 md:col-span-5 md:block md:overflow-visible md:pb-0">
           {projects.map((project, index) => (
             <li key={project.slug} className="shrink-0 border-b border-line">
               <button type="button" aria-pressed={selected === index} onClick={() => setSelected(index)} className="group flex w-full items-baseline gap-3 py-3 pr-3 text-left md:gap-4 md:py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">

@@ -15,6 +15,7 @@
   --accent-hover: #2b473c;
   --curtain: #202321;
   --on-curtain: #f0f1eb;
+  --card-shadow: rgb(23 21 19 / 0.12);
   color-scheme: light;
 }
 
@@ -30,6 +31,7 @@
     --accent-hover: #d3e3d7;
     --curtain: #202321;
     --on-curtain: #f0f1eb;
+    --card-shadow: rgb(0 0 0 / 0.4);
     color-scheme: dark;
   }
 }
@@ -41,6 +43,7 @@
   --color-surface: var(--surface);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
   --color-curtain: var(--curtain);
   --color-on-curtain: var(--on-curtain);
 
@@ -52,6 +55,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -59,6 +63,7 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-weight: 400;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 

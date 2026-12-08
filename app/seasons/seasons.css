@@ -1,0 +1,81 @@
+/* ------------------------------------------------------------
+ * Four-Season Homepage Scoped Tokens (/seasons)
+ * Scoped via :has(.seasons-home) so Classic (/) & Sketch (/sketch) stay untouched.
+ * 春 NT 07 Sakura · 夏 NT 03 Moss Ink · 秋 NT 04 Dune · 冬 NT 01 Glacier Night
+ * ---------------------------------------------------------- */
+html:has(.seasons-home),
+html:has(.seasons-home)[data-season="winter"] {
+  --paper: #0a1a3f;
+  --ink: #eef4ff;
+  --muted: #9ab5e0;
+  --surface: #122654;
+  --line: #233b72;
+  --accent: #ffb38a;
+  --on-accent: #0a1a3f;
+  --accent-hover: #ffc9ab;
+  --curtain: #06112b;
+  --on-curtain: #eef4ff;
+  --curtain-accent: #ffb38a;
+  --card-shadow: rgb(3 9 24 / 0.42);
+  color-scheme: dark;
+}
+
+html:has(.seasons-home)[data-season="spring"] {
+  --paper: #f6ebdd;
+  --ink: #3b2a33;
+  --muted: #6d5863;
+  --surface: #eee0ce;
+  --line: #dccab8;
+  --accent: #c83e6b;
+  --on-accent: #fffaf5;
+  --accent-hover: #a72f56;
+  --curtain: #2e2028;
+  --on-curtain: #f6ebdd;
+  --curtain-accent: #f0648f;
+  --card-shadow: rgb(59 42 51 / 0.12);
+  color-scheme: light;
+}
+
+html:has(.seasons-home)[data-season="summer"] {
+  --paper: #06150b;
+  --ink: #eaf6e8;
+  --muted: #8eb397;
+  --surface: #0d2315;
+  --line: #1d3c28;
+  --accent: #35c46a;
+  --on-accent: #06150b;
+  --accent-hover: #5ad888;
+  --curtain: #030c06;
+  --on-curtain: #d9f7a6;
+  --curtain-accent: #35c46a;
+  --card-shadow: rgb(2 10 5 / 0.48);
+  color-scheme: dark;
+}
+
+html:has(.seasons-home)[data-season="autumn"] {
+  --paper: #f5e8d0;
+  --ink: #2c2456;
+  --muted: #584f7b;
+  --surface: #ebd8b4;
+  --line: #d6c19d;
+  --accent: #bd461e;
+  --on-accent: #fdf7ec;
+  --accent-hover: #9c3614;
+  --curtain: #211a42;
+  --on-curtain: #f1ddb8;
+  --curtain-accent: #e8724a;
+  --card-shadow: rgb(44 36 86 / 0.13);
+  color-scheme: light;
+}
+
+.seasons-home {
+  background: var(--paper);
+  color: var(--ink);
+  transition: background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.seasons-home .dark-surface {
+  --accent: var(--curtain-accent);
+  --on-accent: var(--curtain);
+}

@@ -2,7 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { PointerHalo } from "@/components/pointer-halo";
+import { SeasonProvider } from "@/components/season-provider";
 import { site } from "@/content/site";
+import { SEASON_INIT_SCRIPT } from "@/lib/seasons";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -41,8 +43,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="zh-CN" className={`${inter.variable} ${serif.variable} antialiased`}>
+    <html lang="zh-CN" suppressHydrationWarning className={`${inter.variable} ${serif.variable} antialiased`}>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: SEASON_INIT_SCRIPT }} />
         <noscript><style>{".intro-curtain{display:none!important}"}</style></noscript>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
@@ -51,9 +54,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
       </head>
       <body className="grain min-h-dvh">
-        <Nav />
-        <PointerHalo />
-        {children}
+        <SeasonProvider>
+          <Nav />
+          <PointerHalo />
+          {children}
+        </SeasonProvider>
       </body>
     </html>
   );

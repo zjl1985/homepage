@@ -4,9 +4,7 @@
   color-scheme: light; background: var(--paper); color: var(--ink); overflow: clip;
   font-family: var(--font-sans); font-size: 14px; line-height: 1.8;
 }
-.site-header[data-sketch] { --paper: #faf8f1; --ink: #273e61; --muted: #566078; --accent: #963d2d; --line: #ccd0cc; color: var(--ink); }
-.site-header[data-sketch] > div { border-radius: 0; border: 0; border-bottom: 1px solid #273e6130; box-shadow: none; }
-.site-header[data-sketch] .style-switch { border-radius: 2px 5px 3px 1px; transform: rotate(-2deg); }
+.site-header[data-sketch] { --paper: #faf8f1; --ink: #273e61; --muted: #566078; --accent: #963d2d; --line: #c7cdc5; color: var(--ink); }
 .sketch-home h1, .sketch-home h2, .sketch-home h3 { font-family: var(--font-display); font-weight: 400; }
 .sketch-home a:focus-visible, .sketch-home summary:focus-visible { outline: 2px solid #963d2d; outline-offset: 5px; }
 .sketch-hero { min-height: 760px; height: min(900px, 100svh); position: relative; display: flex; align-items: center; justify-content: center; text-align: center; padding: 130px 24px 100px; }
