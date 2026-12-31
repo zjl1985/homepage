@@ -4,7 +4,7 @@ import { motion, useMotionValueEvent, useScroll, useTransform, type MotionValue 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { projects, type Project } from "@/content/site";
+import { originalProjects as projects, type Project } from "@/content/site";
 import { ProjectStage } from "./project-stage";
 import { WordCard } from "./about";
 import { SectionLabel } from "./section-label";

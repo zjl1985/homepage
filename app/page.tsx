@@ -4,6 +4,15 @@ import { Stitch } from "@/components/stitches";
 import styles from "./page.module.css";
 
 const emblems = {
+  bloodline: "pulse",
+  zerolane: "orbit",
+  "zero-terminal": "terminal",
+  "zero-rex": "rex",
+  "zero-kiroween": "moon",
+  "herdr-dev": "panes",
+  catgpt: "chat",
+  zero_status: "signal",
+
   "life-decision": "compass",
   "zero-bot": "bot",
   "zero-api-key": "key",

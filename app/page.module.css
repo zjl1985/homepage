@@ -154,7 +154,14 @@
     translate: 0 -4px;
   }
 }
+.preview {
+  display: grid;
+}
+.patch[aria-hidden="true"] {
+  visibility: hidden;
+}
 .patch {
+  grid-area: 1/1;
   display: grid;
   grid-template-columns: 1fr 30%;
   align-items: center;
@@ -329,5 +336,88 @@
 @media (prefers-reduced-motion: reduce) {
   .picks button:hover svg {
     transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home h1 svg {
+    animation: sew 0.68s steps(70) backwards;
+  }
+  .home h1 svg:last-child {
+    animation-delay: 0.18s;
+  }
+  .picks button:first-child [data-thread="!"] {
+    animation: cursor 1.3s steps(1) infinite;
+  }
+  .picks button:not(:first-child) [data-thread="@"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 5s infinite;
+  }
+  .picks button:last-child [data-thread="@"] {
+    animation-delay: 1.5s;
+  }
+  .patch[aria-hidden="false"] > * {
+    animation: settle 0.32s ease-out;
+  }
+  .patch img {
+    transform-origin: 75% 12%;
+  }
+  @supports (animation-timeline: view()) {
+    .emblem {
+      animation: attach linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+  }
+}
+@keyframes sew {
+  from {
+    clip-path: inset(-5% 100% -5% -5%);
+  }
+  to {
+    clip-path: inset(-5%);
+  }
+}
+@keyframes cursor {
+  65% {
+    opacity: 0.18;
+  }
+}
+@keyframes blink {
+  0%,
+  75%,
+  79%,
+  100% {
+    transform: scaleY(1);
+  }
+  77% {
+    transform: scaleY(0.15);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+@keyframes attach {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    rotate: -11deg;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::after {
+    transition: none;
+    animation: none;
   }
 }
