@@ -1,0 +1,333 @@
+.home {
+  --ink: #27201b;
+  --accent: #ac2536;
+  --cloth:
+    radial-gradient(
+        circle at 2px 2px,
+        #40291057 0.62px,
+        #fff8df96 1px,
+        transparent 1.8px
+      )
+      0 0 / 10px 10px,
+    url("/linen.svg") 0 0 / 230px 230px,
+    repeating-linear-gradient(90deg, #60350808 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(#60350808 0 1px, transparent 1px 3px);
+  background:
+    var(--cloth), linear-gradient(115deg, #faf4e9, #eae0ce 46%, #fbf5ea);
+  color: var(--ink);
+  font:
+    bold clamp(16px, 1.55vw, 25px)/1.3 "Arial Narrow",
+    "Helvetica Neue",
+    sans-serif;
+}
+.wrap {
+  width: 90%;
+  max-width: 1600px;
+  margin: auto;
+  padding: 3vw 0 6vw;
+}
+.home header,
+.home header div,
+.picks,
+.picks button,
+.home nav,
+.home footer div {
+  display: flex;
+  align-items: center;
+}
+.home header {
+  justify-content: space-between;
+}
+.home header div {
+  gap: 1.8vw;
+}
+.home header div > svg {
+  width: 16.5vw;
+  max-width: 280px;
+}
+.home header span {
+  display: grid;
+  place-items: center;
+  width: 6vw;
+  max-width: 108px;
+  aspect-ratio: 1;
+  position: relative;
+  background:
+    repeating-linear-gradient(48deg, #ffffff0f 0 1px, transparent 1px 3px),
+    #242222;
+  color: #f55153;
+  border: 4px double #494345;
+  border-radius: 24%;
+  box-shadow:
+    inset 0 0 7px #000,
+    1px 4px 7px #31201166;
+}
+.home header span::before {
+  content: "";
+  position: absolute;
+  inset: 6%;
+  border: 1.5px dashed #ffffff36;
+  border-radius: 21%;
+}
+.home header span svg {
+  width: 52%;
+}
+.home nav,
+.home footer div {
+  gap: 1.9vw;
+}
+.home a {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+  text-decoration-thickness: 1.5px;
+}
+.home a:hover {
+  text-decoration-style: dashed;
+  color: var(--accent);
+}
+.home svg {
+  display: block;
+  filter: drop-shadow(0.5px 1px 0.6px #33190850);
+}
+.home h1 {
+  margin: 3.3vw 0 0;
+}
+.home h1 svg:first-child {
+  color: var(--accent);
+  width: 74%;
+  margin-bottom: 2.8vw;
+}
+.home h1 svg:last-child {
+  width: 85%;
+}
+.picks {
+  gap: 6vw;
+  margin: 0 0 2vw;
+}
+.picks button {
+  gap: 1.4vw;
+  font-size: clamp(19px, 2.25vw, 40px);
+  cursor: pointer;
+  position: relative;
+}
+.picks svg {
+  height: 6.6vw;
+  max-height: 110px;
+  transition: transform 0.2s;
+  color: var(--ink);
+}
+.picks button:hover svg {
+  transform: translateY(-4px) rotate(-4deg);
+}
+.picks button[aria-pressed="true"] {
+  color: var(--accent);
+}
+.picks button::after {
+  content: "";
+  position: absolute;
+  bottom: -0.32em;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--accent) 0 9px,
+    transparent 9px 14px
+  );
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.picks button[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .picks button::after {
+    transition: transform 0.32s ease-out;
+  }
+  .emblem {
+    transition:
+      rotate 0.25s,
+      translate 0.25s;
+  }
+  .red article:hover .emblem {
+    rotate: 5deg;
+    translate: 0 -4px;
+  }
+}
+.patch {
+  display: grid;
+  grid-template-columns: 1fr 30%;
+  align-items: center;
+  width: min(100%, 960px);
+  background: url("/linen.svg"), #fffcf5;
+  outline: 3px dashed var(--accent);
+  outline-offset: -10px;
+  padding: clamp(18px, 1.5vw, 28px);
+  box-shadow: 1px 5px 12px #49332133;
+}
+.patch > div {
+  padding: clamp(18px, 1.5vw, 28px);
+}
+.patch h2 {
+  font-size: clamp(28px, 4vw, 72px);
+  letter-spacing: -0.04em;
+}
+.patch img {
+  width: 100%;
+  border: 1px solid #291c1726;
+}
+.home p {
+  font: 500 clamp(15px, 1.15vw, 20px)/1.8 var(--font-sans);
+}
+.patch p,
+.home footer p {
+  margin: 1em 0 2em;
+  max-width: 42em;
+}
+.home article a + a {
+  margin-left: 1em;
+}
+.red {
+  background:
+    url("/linen.svg") 0 0 / 180px 180px,
+    linear-gradient(110deg, #ad2332, #991d2a);
+  color: #fff5df;
+  --accent: #fff;
+}
+.red .wrap,
+.home footer {
+  padding-block: 6vw;
+}
+.wrap h2 svg {
+  height: 6vw;
+  margin-bottom: 3vw;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6vw;
+}
+.red article {
+  display: grid;
+  grid-template-columns: clamp(70px, 8vw, 135px) 1fr;
+  align-items: start;
+  gap: 2vw;
+  padding: 3.2vw 0;
+  border-top: 2px dashed #fff6;
+}
+.emblem {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: url("/linen.svg"), #f6eddc;
+  color: var(--ink);
+  outline: 2px dashed #a92735;
+  outline-offset: -6px;
+  box-shadow: 1px 4px 6px #48000055;
+  transform: rotate(-3deg);
+  border-radius: 8%;
+}
+.red article:nth-child(3n + 2) .emblem {
+  transform: rotate(3deg);
+}
+.emblem svg {
+  width: 70%;
+}
+.red article h3 {
+  font-size: clamp(25px, 2.8vw, 48px);
+  line-height: 1.1;
+}
+.red article p {
+  margin: 0.7em 0 1em;
+  text-wrap: pretty;
+}
+.red article div div {
+  font-size: max(16px, 0.88em);
+}
+.home footer strong {
+  font-size: clamp(20px, 2vw, 36px);
+}
+@media (max-width: 900px) {
+  .catalog {
+    grid-template-columns: 1fr;
+  }
+  .red article {
+    gap: 5vw;
+    padding: 6vw 0;
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    padding-block: 7vw 10vw;
+  }
+  .home header span {
+    width: 10vw;
+  }
+  .home header div > svg {
+    width: 23vw;
+  }
+  .home nav,
+  .home footer div {
+    gap: 3vw;
+    font-size: 14px;
+  }
+  .home h1 {
+    margin-top: 10vw;
+  }
+  .home h1 svg:first-child {
+    width: 82%;
+    margin-bottom: 4vw;
+  }
+  .home h1 svg:last-child {
+    width: 100%;
+  }
+  .picks {
+    justify-content: space-between;
+    gap: 0;
+    margin: 5vw 0 7vw;
+  }
+  .picks button {
+    font-size: 4.3vw;
+  }
+  .picks svg {
+    height: 9vw;
+  }
+  .patch {
+    width: 100%;
+    grid-template-columns: 1fr 30%;
+    gap: 3vw;
+    padding: 6vw;
+    outline-width: 2px;
+  }
+  .patch > div {
+    padding: 0;
+  }
+  .patch h2 {
+    font-size: clamp(20px, 6vw, 30px);
+  }
+  .patch a {
+    display: inline-block;
+    font-size: 14px;
+  }
+  .picks button {
+    min-height: 44px;
+  }
+  .patch p {
+    font-size: 14px;
+    margin: 0.4em 0 1em;
+  }
+  .red .wrap,
+  .home footer {
+    padding-block: 12vw;
+  }
+  .wrap h2 svg {
+    height: 10vw;
+    margin-bottom: 7vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .picks button:hover svg {
+    transform: none;
+  }
+}

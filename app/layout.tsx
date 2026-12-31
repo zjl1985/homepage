@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif } from "next/font/google";
-import { Nav } from "@/components/nav";
-import { PointerHalo } from "@/components/pointer-halo";
+import { SiteChrome } from "@/components/site-chrome";
 import { SeasonProvider } from "@/components/season-provider";
 import { site } from "@/content/site";
 import { SEASON_INIT_SCRIPT } from "@/lib/seasons";
@@ -55,8 +54,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="grain min-h-dvh">
         <SeasonProvider>
-          <Nav />
-          <PointerHalo />
+          <SiteChrome />
           {children}
         </SeasonProvider>
       </body>
